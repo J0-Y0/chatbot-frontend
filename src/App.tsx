@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import ChatService, { type Chat } from "./api-services/chat_service";
+import { useEffect, useState } from 'react';
+import ChatService, { type Chat } from './api-services/chat_service';
 
 function App() {
   const [chats, setChats] = useState<Chat[]>([]);
