@@ -3,7 +3,7 @@ import { apiClient } from './api_client';
 export interface Chat {
   prompt: string;
   ai_response: string;
-  chat_id: number;
+  chat_id?: number;
   token_count: number;
   parent?: string;
 }
