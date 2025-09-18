@@ -1,4 +1,3 @@
-import type { Chat } from '@/api-services/chat_service';
 import {
   PromptInput,
   PromptInputTextarea,
@@ -12,7 +11,7 @@ import { useForm } from 'react-hook-form';
 // import { Suggestions, Suggestion } from '@/components/ai/suggestion';
 
 interface Props {
-  onSend: (data: any) => void;
+  onSend: ({ user_prompt }: { user_prompt: string }) => void;
 }
 
 const UserInputSection = ({ onSend }: Props) => {
@@ -22,8 +21,7 @@ const UserInputSection = ({ onSend }: Props) => {
       <PromptInput
         onSubmit={handleSubmit((data) => {
           onSend({
-            prompt: data.input,
-            ai_response: data.input, // Normally this would come from the AI API, this is a placeholder
+            user_prompt: data.input,
           });
           reset();
         })}

@@ -3,6 +3,7 @@ import ChatConversationSection from './components/chatbot/ChatConversationSectio
 import Hero from './components/chatbot/Hero';
 import { useState } from 'react';
 import type { Chat } from './api-services/chat_service';
+import chat_service from './api-services/chat_service';
 
 const App = () => {
   const demo_chats = [
@@ -48,18 +49,28 @@ const App = () => {
     },
   ];
   const [chats, setChats] = useState<Chat[]>([]);
+  const [loading, setLoading] = useState(false);
 
   return (
     <div className="flex items-center justify-center min-h-scree bg-amber-500/4 min-h-screen">
       <div className="sm:max-w-[60%] pt-4 w-full">
         {chats.length > 0 ? (
-          <ChatConversationSection chats={chats} />
+          <ChatConversationSection chats={chats} loading={loading} />
         ) : (
           <Hero />
         )}
         <UserInputSection
           onSend={(data) => {
-            setChats((prev) => [...prev, data]);
+            setLoading(true);
+            const temp = { ...data, ai_response: 'loading' };
+            setChats((prev) => [...prev, temp]);
+            chat_service.setChat(data).then((res) => {
+              setLoading(false);
+              setChats((prev) => prev.filter((chat) => chat !== temp));
+              setChats((prev) => [...prev, res.data]);
+            });
+
+            // setChats((prev) => [...prev, data]);
           }}
         />
       </div>
