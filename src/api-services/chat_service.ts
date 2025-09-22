@@ -4,7 +4,7 @@ export interface Chat {
   user_prompt: string;
   ai_response: string;
   id?: number;
-  session_id: number;
+  session_id?: number;
 }
 export interface ChatRequest {
   user_prompt: string;

@@ -1,3 +1,4 @@
+import type { ChatRequest } from '@/api-services/chat_service';
 import {
   PromptInput,
   PromptInputTextarea,
@@ -11,7 +12,7 @@ import { useForm } from 'react-hook-form';
 // import { Suggestions, Suggestion } from '@/components/ai/suggestion';
 
 interface Props {
-  onSend: ({ user_prompt }: { user_prompt: string }) => void;
+  onSend: ({ user_prompt }: ChatRequest) => void;
 }
 
 const UserInputSection = ({ onSend }: Props) => {
@@ -27,6 +28,7 @@ const UserInputSection = ({ onSend }: Props) => {
         })}
       >
         <PromptInputTextarea
+          autoFocus
           {...register('input')}
           placeholder="Type your message..."
         />

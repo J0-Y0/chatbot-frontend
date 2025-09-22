@@ -1,8 +1,11 @@
 import { suggestion } from '@/data/suggestion';
 import { Suggestions, Suggestion } from '../ai/suggestion';
 import { Sparkles } from 'lucide-react';
-
-const Hero = () => {
+import type { ChatRequest } from '@/api-services/chat_service';
+interface Props {
+  handleClick: ({ user_prompt }: ChatRequest) => void;
+}
+const Hero = ({ handleClick }: Props) => {
   return (
     <section className="w-full py-16">
       <div className="container mx-auto px-6 md:px-12 text-center">
@@ -26,9 +29,14 @@ const Hero = () => {
               Try asking...
             </h2>
 
-            <Suggestions className="flex flex-wrap justify-center gap-2 w-full">
+            {/* <Suggestions className="flex flex-wrap justify-center gap-2 w-full"> */}
+            <Suggestions className="flex ">
               {suggestion.map((s) => (
-                <Suggestion key={s} suggestion={s} />
+                <Suggestion
+                  key={s}
+                  suggestion={s}
+                  onClick={() => handleClick({ user_prompt: s })}
+                />
               ))}
             </Suggestions>
           </div>

@@ -29,7 +29,19 @@ const ChatConversationSection = ({
                 </MessageContent>
               </Message>
               {chat?.ai_response === 'loading' ? (
-                'loading...'
+                <div className="flex gap-2 items-start py-2 px-4">
+                  <Avatar>
+                    <AvatarImage src="https://imgs.search.brave.com/c5Gi4lxLEeyCA7hnLA7DRAYAATSw1iYuJ8mu28TJhz8/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9wbGF5/LWxoLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9XNnBPdndpMFhD/czhuTmpaemNuWjkx/dFhuMjlDQlBVbEx1/NGg4SlExUkNQUE5N/S3lFVnhZQ1BFdWM0/ZkNhTHR3MEE" />
+                    <AvatarFallback>BOA</AvatarFallback>
+                  </Avatar>
+
+                  {/* Loading wave animation */}
+                  <div className="flex space-x-1 pt-2">
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                  </div>
+                </div>
               ) : (
                 <Message from={'assistant'} className="">
                   <MessageContent className="rounded-bl-none ">
