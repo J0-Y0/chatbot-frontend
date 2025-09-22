@@ -23,7 +23,6 @@ const ChatConversationSection = ({
             <div key={chat.id}>
               <Message from={'user'}>
                 {' '}
-                <CircleUser className="h-8 w-8 text-primary" />
                 <MessageContent className="rounded-bl-none">
                   {chat?.user_prompt}
                 </MessageContent>
@@ -31,8 +30,12 @@ const ChatConversationSection = ({
               {chat?.ai_response === 'loading' ? (
                 <div className="flex gap-2 items-start py-2 px-4">
                   <Avatar>
-                    <AvatarImage src="https://imgs.search.brave.com/c5Gi4lxLEeyCA7hnLA7DRAYAATSw1iYuJ8mu28TJhz8/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9wbGF5/LWxoLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9XNnBPdndpMFhD/czhuTmpaemNuWjkx/dFhuMjlDQlBVbEx1/NGg4SlExUkNQUE5N/S3lFVnhZQ1BFdWM0/ZkNhTHR3MEE" />
-                    <AvatarFallback>BOA</AvatarFallback>
+                    <AvatarImage
+                      src="https://yosefemyayu.pythonanywhere.com/static/img/logo_2.png"
+                      alt="Jo"
+                      className="p-1"
+                    />
+                    <AvatarFallback>Jo</AvatarFallback>
                   </Avatar>
 
                   {/* Loading wave animation */}
@@ -48,8 +51,12 @@ const ChatConversationSection = ({
                     <Response>{chat?.ai_response}</Response>
                   </MessageContent>
                   <Avatar>
-                    <AvatarImage src="https://imgs.search.brave.com/c5Gi4lxLEeyCA7hnLA7DRAYAATSw1iYuJ8mu28TJhz8/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9wbGF5/LWxoLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9XNnBPdndpMFhD/czhuTmpaemNuWjkx/dFhuMjlDQlBVbEx1/NGg4SlExUkNQUE5N/S3lFVnhZQ1BFdWM0/ZkNhTHR3MEE" />
-                    <AvatarFallback>BOA</AvatarFallback>
+                    <AvatarImage
+                      className="p-1"
+                      src="https://yosefemyayu.pythonanywhere.com/static/img/logo_2.png"
+                      alt="Jo"
+                    />
+                    <AvatarFallback>Jo</AvatarFallback>
                   </Avatar>
                 </Message>
               )}
